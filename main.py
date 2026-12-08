@@ -19,11 +19,11 @@ Design choices:
 """
 import os
 
-ENTRY = """LOCK (verbatim): "Milo, round orange tabby, amber-eyed, cream muzzle/chest/paws, 3 brow stripes, pink nose, teal scarf, brass-bell collar, head:body 1:1.2, 3D Pixar fur, teal-orange grade" NEG: extra cat/human/text, outfit swap, photoreal, morph.
-SOUND LOCK: rain -18dB, thunder, lantern hum 220Hz+chime, felt-piano C-E-G-A 72bpm, no dialogue, same mew S2/S6.
-TEMPLATE: [LOCK]+[SCENE]+[CAMERA]+[LIGHT 3200K lantern key/blue rain fill]+identical
-FLOW: 1 Midjourney --cref milo.png --cw 80 --ar 16:9 --seed 1603;2 SDXL key img2img den .35 CN depth .6 seed1603;3 Kling i2v 5s motion 4 24fps 1080p;4 Topaz 2x den 15;5 Premiere 8f xfade LUT 70% -14 LUFS.
-SCENES 5s: S1 street shakes rain off, wide track L>R, cold blue. S2 alley finds glowing lantern, push-in CU, warm spill. S3 downpour shields lantern w/scarf, low angle, gold rim. S4 follows lit puddle reflections, crane-up, gold/teal. S5 porch shelter, hangs lantern, dolly-out, amber. S6 window sleeps curled, glow pulses w/piano, ECU fade."""
+ENTRY = """LOCK verbatim "Milo, round orange tabby, amber eyes, cream muzzle/chest/paws/tail-tip, 3 brow stripes, pink nose, teal scarf knot-left, bell collar, head:body 1:1.2, Pixar fur, teal-orange grade" NEG: extra cat/human, stripe/scarf-side/outfit swap, morph, photoreal.
+SOUND: rain -18dB, thunder S3 only, lantern hum 220Hz+chime, piano C-E-G-A 72bpm, duck -3dB at mew, no dialogue, same mew S2/S6.
+TPL: [LOCK]+[SCENE]+[CAMERA]+[3200K lantern key/blue fill]+NEG
+FLOW: 1 MJ --cref milo.png --cw 80 --ar 16:9 --seed 1603;2 SDXL img2img den .35 CN depth .6 seed1603;3 Kling i2v start/end-frame 5s motion 4 24fps 1080p;4 Topaz 2x den 15;5 Premiere 8f xfade, LUT70%, -14LUFS.
+5s: S1 street, shakes off rain, 24mm track L>R, cold blue. S2 alley finds lit lantern, 50mm push-in CU, warm spill. S3 downpour shields lantern w/scarf, low angle, gold rim. S4 tracks puddle reflections, crane-up, gold/teal. S5 porch, hangs lantern, dolly-out, amber. S6 window, sleeps curled, glow pulses to piano, ECU fade."""
 
 assert 900 <= len(ENTRY) <= 1000, len(ENTRY)
 
